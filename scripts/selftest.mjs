@@ -368,6 +368,17 @@ async function main() {
     assert.equal(gmail.proxy, '', 'no global proxy configured in this fixture')
   })
 
+  await check('an attachment larger than maxBodyBytes downloads without truncation', async () => {
+    const big = Buffer.alloc(400 * 1024, 0x41) // 400 KB > default maxBodyBytes (256 KB)
+    const uid = fixture.addMessage(buildMessage({
+      from: 'big@example.com', to: 'kali@example.com', subject: 'big attachment', text: 'see attached',
+      attachments: [{ filename: 'big.bin', contentType: 'application/octet-stream', content: big }],
+    }).data)
+    const saved = await mail.downloadAttachment({ uid, index: 0, savePath: join(dataDir, 'saved', 'big.bin') })
+    assert.equal(readFileSync(saved.path).length, big.length, 'attachment was truncated')
+    assert.deepEqual(readFileSync(saved.path).subarray(0, 4), Buffer.from([0x41, 0x41, 0x41, 0x41]))
+  })
+
   await check('removing accounts also removes their secrets', async () => {
     for (const email of ['kali@example.com', 'proxy@example.com', 'bypass@example.com', 'fallback@example.com', 'socks@example.com', 'split@example.com']) {
       await mail.removeAccount(email).catch(() => {})
