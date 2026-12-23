@@ -73,6 +73,14 @@ pnpm add git+https://github.com/kuanbandu/dsh-email.git
 | Outlook / Microsoft 365 | 应用密码（开了 2FA 时） | IMAP 需在邮箱侧开启。 |
 | iCloud | **App 专用密码** | appleid.apple.com → 登录与安全。 |
 | 自建服务器 | 登录密码 | 高级里自己填 IMAP/SMTP 地址、端口、TLS 方式。 |
+| 腾讯企业邮箱 (exmail) | 客户端专用密码 | 网页版设置里开启 IMAP/SMTP；`imap.exmail.qq.com:993` / `smtp.exmail.qq.com:465`。 |
+| 阿里邮箱 (aliyun.com) | 登录密码 | 企业版需管理员开启 IMAP/SMTP；`imap.aliyun.com:993` / `smtp.aliyun.com:465`。 |
+| 新浪 / 搜狐 | 客户端授权码 | 网页版设置里开启 IMAP/SMTP 后使用授权码。 |
+| 139 / 189 / 188 | 授权码 | 运营商邮箱需在设置里开启 IMAP/SMTP；188 属网易体系，同 163 用授权码。 |
+| Fastmail / Zoho / Yandex / AOL / Mail.ru | **应用专用密码** | 各自账户安全页生成；Fastmail 还需在设置里开启 IMAP。 |
+| GMX / WEB.DE / mail.com | 邮箱密码 | 先在设置里启用 IMAP/POP 访问；SMTP 走 587 + STARTTLS。 |
+| Naver / Daum | 应用密码 / 登录密码 | 先在邮箱设置里开启 IMAP/SMTP。 |
+| Titan / Orange / T-Online / Seznam / WP.pl | 邮箱密码 | SMTP 走 587 + STARTTLS（WP.pl 为 465）。 |
 
 ## 工具
 
@@ -113,7 +121,7 @@ pnpm add git+https://github.com/kuanbandu/dsh-email.git
 
 ## 代理（海外邮箱）
 
-海外邮箱（Gmail / Outlook / iCloud / Yahoo）常需代理；国内邮箱（163 / 126 / QQ）、Proton Bridge、自建服务器默认直连。
+海外邮箱（Gmail / Outlook / iCloud / Yahoo / Fastmail / Zoho / Yandex 等）常需代理；国内邮箱（163 / 126 / QQ / 企业邮 / 阿里 / 新浪 / 搜狐 / 139 / 189 / 188）、Proton Bridge、自建服务器默认直连。
 
 ```yaml
 # cordis.patch.yml 的插件行

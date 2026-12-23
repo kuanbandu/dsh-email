@@ -13,6 +13,7 @@ import { startMockMail } from './mock-mail-server.mjs'
 import { buildMessage, decodeEncodedWords, decodeText, htmlToText, parseMessage } from '../lib/mime.js'
 import { decodeMailboxName, encodeMailboxName } from '../lib/imap.js'
 import { parseProxy, shouldBypass } from '../lib/proxy.js'
+import { PROVIDERS, PROVIDER_IDS } from '../lib/providers.js'
 import { MailService } from '../lib/mailservice.js'
 
 let failures = 0
@@ -88,6 +89,21 @@ async function main() {
   await check('modified UTF-7 mailbox names round-trip', () => {
     const encoded = encodeMailboxName('已发送')
     assert.equal(decodeMailboxName(encoded), '已发送')
+  })
+
+  console.log('\n[providers]')
+  await check('every preset has endpoints and bilingual hints', () => {
+    assert.ok(PROVIDER_IDS.length >= 30, `expected >= 30 presets, got ${PROVIDER_IDS.length}`)
+    for (const id of PROVIDER_IDS) {
+      const preset = PROVIDERS[id]
+      assert.ok(preset !== undefined, `missing preset ${id}`)
+      assert.ok(preset.hint.en.length > 10 && preset.hint.zh.length > 5, `${id}: hint missing`)
+      if (id === 'custom') continue
+      assert.ok(preset.imap.host !== '' && preset.imap.port > 0, `${id}: imap endpoint`)
+      assert.ok(preset.smtp.host !== '' && preset.smtp.port > 0, `${id}: smtp endpoint`)
+      assert.ok(preset.imap.secure === true || preset.imap.starttls === true, `${id}: imap needs TLS or STARTTLS`)
+      assert.ok(preset.smtp.secure === true || preset.smtp.starttls === true, `${id}: smtp needs TLS or STARTTLS`)
+    }
   })
 
   console.log('\n[proxy]')
