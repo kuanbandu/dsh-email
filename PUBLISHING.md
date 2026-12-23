@@ -2,7 +2,11 @@
 
 ## 现状
 
-`@kuanbandu/dsh-email` **已发布到 npm**：`0.1.0`、`0.1.1`，`latest = 0.1.1`。
+`@kuanbandu/dsh-email` **已发布到 npm**：`0.1.0`、`0.1.1`、`0.1.3`（`0.1.2` 未发布，直接跳到 0.1.3），`latest = 0.1.3`。
+
+**OIDC Trusted Publishing 已配好并验证通过**：npm 包页面 → Trusted Publisher 已绑定
+`kuanbandu/dsh-email` + `publish.yml`（权限：npm publish / npm stage publish / npm dist-tag）；
+`v0.1.3` 的 GitHub Actions 运行成功完成首次 OIDC 发布，配置状态已从 "Pending validation" 转正。
 
 ```bash
 pnpm add @kuanbandu/dsh-email
